@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PortScope - A browser-based network port analyzer and cybersecurity learning project.">
+    <title>PortScope | Network Port Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <a href="#" class="brand"><span class="brand-icon">⌘</span>Port<span>Scope</span></a>
+    <div class="nav-right"><span class="status-dot"></span> Browser-based analyzer</div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="eyebrow">CYBERSECURITY TOOLKIT / 01</div>
+        <h1>Network Port <span>Analyzer.</span></h1>
+        <p>Explore network service availability through browser-based HTTPS connectivity probes. Understand ports, services, and network security.</p>
+        <div class="hero-tags"><span>● Client-side</span><span>● No backend</span><span>● Educational tool</span></div>
+    </section>
+
+    <section class="dashboard">
+        <div class="section-heading">
+            <div><div class="eyebrow">ANALYSIS CONSOLE</div><h2>Configure your scan</h2></div>
+            <span class="live-label">● READY</span>
+        </div>
+
+        <form id="scanForm">
+            <label for="target">Target hostname or domain</label>
+            <div class="input-wrapper">
+                <span class="input-icon">⌕</span>
+                <input type="text" id="target" placeholder="example.com" autocomplete="off" required>
+            </div>
+            <p class="hint">Only test systems you own or have explicit permission to assess.</p>
+
+            <div class="field-heading">
+                <label>Select ports to probe</label>
+                <button type="button" id="selectAll" class="text-button">Select all</button>
+            </div>
+
+            <div class="port-grid">
+                <label class="port-option"><input type="checkbox" name="ports" value="443" checked><span><b>443</b><small>HTTPS</small></span></label>
+                <label class="port-option"><input type="checkbox" name="ports" value="8443" checked><span><b>8443</b><small>HTTPS Alt</small></span></label>
+                <label class="port-option"><input type="checkbox" name="ports" value="8080" checked><span><b>8080</b><small>Web Alt</small></span></label>
+                <label class="port-option"><input type="checkbox" name="ports" value="3000"><span><b>3000</b><small>Development</small></span></label>
+                <label class="port-option"><input type="checkbox" name="ports" value="5001"><span><b>5001</b><small>Development</small></span></label>
+            </div>
+
+            <div class="notice"><strong>Browser limitation:</strong> Probes use HTTPS requests. A failed request does not prove that a port is closed. TLS, firewall rules, server behavior, and network restrictions can affect results.</div>
+            <div class="actions">
+                <button type="submit" id="scanButton" class="primary-btn"><span>⌕</span> Start Analysis</button>
+                <button type="button" id="demoButton" class="secondary-btn">Demo Results</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="results-section" id="resultsSection">
+        <div class="section-heading">
+            <div><div class="eyebrow">SCAN OUTPUT</div><h2>Analysis results</h2></div>
+            <span class="live-label" id="resultStatus">WAITING</span>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><span>PROBES</span><strong id="totalCount">0</strong></div>
+            <div class="stat-card"><span>RESPONDED</span><strong id="openCount">0</strong></div>
+            <div class="stat-card"><span>INCONCLUSIVE</span><strong id="unknownCount">0</strong></div>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>PORT</th><th>SERVICE</th><th>RESULT</th><th>DETAILS</th></tr></thead>
+                <tbody id="resultsBody"><tr><td colspan="4" class="empty">No analysis performed yet.</td></tr></tbody>
+            </table>
+        </div>
+        <p class="result-note" id="resultNote">Results will appear here after analysis.</p>
+    </section>
+
+    <section class="info-section">
+        <div class="eyebrow">LEARN THE BASICS</div>
+        <h2>Understanding network ports</h2>
+        <div class="info-grid">
+            <article class="info-card"><span class="info-number">01</span><h3>What is a port?</h3><p>A port is a logical communication endpoint that allows applications and services to communicate over a network.</p></article>
+            <article class="info-card"><span class="info-number">02</span><h3>Why scan ports?</h3><p>Port scanning helps security professionals identify exposed services and understand a system's network attack surface.</p></article>
+            <article class="info-card"><span class="info-number">03</span><h3>Why Nmap?</h3><p>Nmap is a dedicated network discovery and security auditing tool capable of performing real TCP port scans.</p></article>
+        </div>
+    </section>
+
+    <section class="security-note">
+        <span>⚠</span><div><strong>Responsible security testing</strong><p>Never probe networks or devices without authorization. This application is an educational browser-based connectivity analyzer, not a replacement for Nmap.</p></div>
+    </section>
+</main>
+
+<footer>
+    <div class="brand">Port<span>Scope</span></div>
+    <p>Built for cybersecurity learning and network awareness.</p>
+    <p class="copyright">© 2026 PortScope. Educational project.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
